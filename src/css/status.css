@@ -1,0 +1,11 @@
+/* 状态栏 / 提示 */
+.sb{display:flex;align-items:center;justify-content:space-between;padding:0.4rem 1.25rem;font-size:0.75rem;color:var(--muted);background:var(--bg-e);border-top:1px solid var(--border);flex-shrink:0}
+.ss{display:flex;align-items:center;gap:0.35rem}
+.sd{width:6px;height:6px;border-radius:50%;background:var(--ok)}
+.toast-box{position:fixed;inset:auto;top:16px;left:50%;transform:translateX(-50%);margin:0;padding:0;border:0;background:transparent;overflow:visible;flex-direction:column;align-items:center;gap:0.5rem;pointer-events:none;max-width:90vw}
+.toast-box:popover-open{display:flex}
+.toast{background:var(--bg-e);border:1px solid var(--border);color:var(--text);padding:0.55rem 1rem;border-radius:var(--rs);font-size:0.85rem;animation:toast-in 0.25s ease,toast-out 0.3s ease 2.1s forwards}
+.toast.er{border-color:#ef4444;color:#ef4444}
+.toast.su{border-color:var(--ok);color:var(--ok)}
+@keyframes toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@keyframes toast-out{to{opacity:0;transform:translateY(-8px)}}

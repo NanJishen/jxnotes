@@ -1,0 +1,52 @@
+/* ===== 分屏重设计：编辑区与预览区工具栏同一行 ===== */
+:root{--rowh:46px}
+.ed-body{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.ed-pane>.toolbar,.wx-ph,.tr-panel>.toolbar{min-height:var(--rowh);box-sizing:border-box;padding-top:0;padding-bottom:0;align-items:center}
+.ed-pane>.toolbar{padding-left:0.75rem;padding-right:0.75rem}
+#wxToolbar .dd-menu,.wx-ph .dd-menu:not(.wide),#menuDD>.dd-menu,#kcRatioMenu,#wxPrev .dd-menu.wide:not(#xSetMenu){min-width:120px;width:max-content;max-width:calc(100vw - 24px)}
+.sp-h{position:absolute;left:-5px;top:0;bottom:0;width:10px;cursor:col-resize;z-index:8;touch-action:none}
+.sp-h::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--p);opacity:0;transition:opacity 0.15s}
+.sp-h:hover::after,.sp-h.drag::after{opacity:0.7}
+#wxView.dragging,#wxView.dragging *{cursor:col-resize!important;user-select:none!important}
+#wxView.dragging .ed-pane,#wxView.dragging .wx-prev,#wxView.dragging .tr-panel,#wxView.dragging .kc-panel,#wxView.dragging .cfg-panel,#wxView.dragging .ch-panel{transition:none!important}
+#wxView.narrow .wx-prev,#wxView.narrow .tr-panel,#wxView.narrow .kc-panel,#wxView.narrow .cfg-panel,#wxView.narrow .ch-panel{width:100%;top:0;z-index:20;box-shadow:none}
+#wxView.narrow .sp-h{display:none}
+#wxView.narrow.pv-open .ed-pane,#wxView.narrow.tr-open .ed-pane,#wxView.narrow.kc-open .ed-pane,#wxView.narrow.cfg-open .ed-pane,#wxView.narrow.ch-open .ed-pane{margin-right:0}
+@media(max-width:860px){.sp-h{display:none}.wx-prev,.tr-panel,.kc-panel,.cfg-panel,.ch-panel{box-shadow:none;top:0;z-index:20}}
+
+/* 主题风格设置 */
+#wxPrev #wxStyleDD.dd-menu.wide{width:316px;max-width:calc(100vw - 24px);max-height:min(76dvh,640px);overflow:auto}
+.ws-sec{padding:8px 12px 4px}
+.ws-t{margin-bottom:6px;font-size:0.72rem;color:var(--muted)}
+.ws-hint{padding:12px;font-size:0.8rem;color:var(--muted)}
+.ws-sw{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ws-dot{width:22px;height:22px;padding:0;border:2px solid var(--bg-e);border-radius:50%;box-shadow:0 0 0 1px var(--border);cursor:pointer}
+.ws-dot.on{box-shadow:0 0 0 2px var(--p)}
+.ws-cin{width:30px;height:24px;padding:0;border:1px solid var(--border);border-radius:5px;background:none;cursor:pointer}
+.ws-det{margin:6px 0 4px;padding:0 12px}
+.ws-det>summary{padding:6px 0;font-size:0.8rem;cursor:pointer;color:var(--text)}
+.ws-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:4px 0 8px}
+.ws-it{display:flex;align-items:center;gap:6px;min-width:0;font-size:0.76rem;color:var(--text)}
+.ws-it span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 颜色色块统一圆形 */
+input[type=color]{appearance:none}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:50%}
+.ws-cin,.kc-row input[type=color]{width:24px;height:24px;padding:0;border:2px solid var(--bg-e);border-radius:50%;box-shadow:0 0 0 1px var(--border);background:none;overflow:hidden;cursor:pointer}
+.ws-x{margin-left:auto;padding:0 4px;border:none;background:none;color:var(--muted);font-size:1rem;line-height:1;cursor:pointer}
+.ws-x:hover{color:var(--text)}
+.ws-x[hidden]{display:none}
+/* 编辑区不显示滚动条（仍可滚动） */
+#wxEditor{scrollbar-width:none}
+/* 下拉菜单中 B / I 图标与文字间距和其他图标一致 */
+.dd-item[data-wx=bold]>b,.dd-item[data-wx=italic]>i{flex:none;width:16px;text-align:center;font-size:0.95rem;font-weight:700;color:var(--muted)}
+
+.ws-themes{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px 6px}
+.ws-th{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border:1px solid var(--border);border-radius:999px;background:var(--bg-e);color:var(--text);font-size:0.78rem;cursor:pointer}
+.ws-th:hover{background:var(--bg-s)}
+.ws-th.on{border-color:var(--p);color:var(--p);background:color-mix(in srgb,var(--p) 12%,transparent)}
+.sel-dd>.dd-menu{display:none!important}
+.sel-dd>.tb{cursor:pointer}
+
+.ws-opts{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:6px}
+.ws-th.dis{opacity:0.4;pointer-events:none}

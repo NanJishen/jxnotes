@@ -1,0 +1,21 @@
+
+:root{color-scheme:light;--bg:#fafafa;--bg-e:#fff;--bg-s:#f4f4f5;--text:#18181b;--muted:#71717a;--border:#e4e4e7;--p:#6366f1;--ph:#4f46e5;--ps:rgba(99,102,241,0.12);--ok:#22c55e;--r:12px;--rs:8px;--f:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;--fm:ui-monospace,"Cascadia Code",Consolas,"Microsoft YaHei UI",monospace;--t:0.2s cubic-bezier(0.4,0,0.2,1)}
+[data-theme="dark"]{color-scheme:dark;--bg:#09090b;--bg-e:#18181b;--bg-s:#27272a;--text:#fafafa;--muted:#a1a1aa;--border:#3f3f46;--p:#818cf8;--ph:#a5b4fc;--ps:rgba(129,140,248,0.15)}
+[data-theme="cafe"]{color-scheme:light;--bg:#f5e6d3;--bg-e:#faf0e4;--bg-s:#e8d5bc;--text:#2c2416;--muted:#6b5d4d;--border:#d4c0a5;--p:#a67c52;--ph:#8b6642;--ps:rgba(166,124,82,0.15)}
+[data-theme="terminal"]{color-scheme:dark;--bg:#0c0c0c;--bg-e:#141414;--bg-s:#1e1e1e;--text:#33ff66;--muted:#2a9d4a;--border:#1a3d24;--p:#33ff66;--ph:#66ff99;--ps:rgba(51,255,102,0.12);--f:var(--fm)}
+[data-theme="blueberry"]{color-scheme:dark;--bg:#0f172a;--bg-e:#1e293b;--bg-s:#334155;--text:#e0f2fe;--muted:#7dd3fc;--border:#1e3a5f;--p:#38bdf8;--ph:#7dd3fc;--ps:rgba(56,189,248,0.15)}
+[data-theme="deepblue"]{color-scheme:dark;--bg:#181b1f;--bg-e:#22282c;--ed:#181b1f;--bg-s:#2d353b;--text:#d5dce2;--muted:#8793a0;--border:#343d44;--p:#58a6ff;--ph:#79b8ff;--ps:rgba(88,166,255,0.15)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+svg{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+*{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--muted) 45%,transparent) transparent}
+input[type=number]{appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=range]{appearance:none;height:4px;border-radius:2px;background:var(--border);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--p);border:2px solid var(--bg-e)}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:none;border-radius:4px}
+html,body{height:100%;overflow:hidden;font-family:var(--f);background:var(--bg);color:var(--text);transition:background var(--t),color var(--t)}
+.app{display:flex;flex-direction:column;height:100%;position:relative}
+/* 动态视口高度；iOS 键盘不改变布局视口，仍由 boot.js 写入 --app-h */
+.app{height:var(--app-h,100dvh)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}.pr.spin svg,.tsp{animation-duration:1.6s!important;animation-iteration-count:infinite!important}}

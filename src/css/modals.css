@@ -1,0 +1,55 @@
+/* 弹窗 */
+dialog.md{
+  /* 原生模态框：遮罩、焦点管理、Esc 与点击遮罩关闭均由浏览器处理 */
+  margin:auto;color:var(--text);background:var(--bg-e);border:1px solid var(--border);border-radius:var(--r);
+  width:min(300px,90vw);max-height:88dvh;padding:1.15rem 1.2rem 1rem;overflow-y:auto;overscroll-behavior:contain;
+  opacity:0;transform:scale(0.96);
+  transition:opacity 0.2s,transform 0.2s,overlay 0.2s allow-discrete,display 0.2s allow-discrete;
+}
+dialog.md.wide{width:min(400px,92vw)}
+dialog.md[open]{opacity:1;transform:none}
+@starting-style{dialog.md[open]{opacity:0;transform:scale(0.96)}}
+dialog.md::backdrop{
+  background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);overflow:hidden;overscroll-behavior:contain;
+  opacity:0;transition:opacity 0.2s,overlay 0.2s allow-discrete,display 0.2s allow-discrete;
+}
+dialog.md[open]::backdrop{opacity:1}
+@starting-style{dialog.md[open]::backdrop{opacity:0}}
+.md h2{font-size:1.05rem;font-weight:700;margin-bottom:0.75rem;padding-bottom:0.55rem;padding-right:1.5rem;border-bottom:1px solid var(--border)}
+.md-x{position:absolute;top:0.65rem;right:0.65rem;width:28px;height:28px;border:none;border-radius:6px;background:transparent;color:var(--muted);font-size:1.2rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background var(--t),color var(--t)}
+.md-x:hover{background:var(--bg-s);color:var(--text)}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:0.35rem 0;font-size:0.85rem}
+.sr span:first-child{color:var(--muted)}
+.sk{display:flex;gap:0.25rem}
+.sk kbd{display:inline-block;min-width:1.5rem;text-align:center;padding:0.12rem 0.35rem;font-family:var(--fm);font-size:0.72rem;background:var(--bg-s);border:1px solid var(--border);border-radius:4px}
+.fld{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.75rem}
+.fld label{font-size:0.8rem;color:var(--muted)}
+.fld-chk{display:flex;gap:0.5rem;align-items:flex-start;font-size:0.82rem;color:var(--muted);line-height:1.5;cursor:pointer}
+.fld-chk input{margin-top:0.2rem;accent-color:var(--p);flex:none}
+.fld textarea{padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg-s);color:var(--text);font-family:inherit;font-size:0.9rem;line-height:1.5;outline:none;resize:vertical;min-height:6rem}
+.fld textarea:focus{border-color:var(--p)}
+.fld input{height:36px;padding:0 0.7rem;border:1px solid var(--border);border-radius:var(--rs);background:var(--bg-s);color:var(--text);font-family:inherit;font-size:0.9rem;outline:none;transition:border-color var(--t)}
+.fld input:focus{border-color:var(--p)}
+.fld input.bad{border-color:#ef4444}
+.mrow{display:flex;gap:0.5rem}
+.mrow .btn{flex:1}
+.hist-list{display:flex;flex-direction:column;gap:0.4rem;max-height:55dvh;overflow-y:auto;margin-bottom:0.75rem;overscroll-behavior:contain}
+.hist-item{display:block;width:100%;text-align:left;padding:0.55rem 0.7rem;border:1px solid transparent;border-radius:8px;background:var(--bg-s);color:var(--text);font-family:inherit;cursor:pointer;transition:all var(--t)}
+@media(hover:hover){.hist-item:hover{border-color:var(--p);background:var(--ps)}}
+.hist-s,.hist-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;word-break:break-word}
+.hist-s{font-size:0.88rem;font-weight:500}
+.hist-t{font-size:0.8rem;color:var(--muted);margin-top:0.25rem}
+.hist-empty{text-align:center;color:var(--muted);padding:1.5rem 0;font-size:0.88rem}
+
+/* 编辑区字体设置 */
+.mset{margin-top:0.9rem;padding-top:0.15rem;border-top:1px solid var(--border)}
+.mlabel{font-size:0.75rem;font-weight:600;color:var(--muted);margin:0.75rem 0 0.4rem}
+.seg2{display:flex;gap:0.4rem;margin-bottom:0.4rem}
+.seg2 .btn{flex:1;padding:0 0.4rem}
+
+/* 专注模式 */
+#focusClear{display:none}
+.app.focus #focusClear{display:inline-flex}
+.app.focus #wxToolbar,.app.focus .sb,.app.focus .tb-left,.app.focus .fs-side,.app.focus .fs-bd,.app.focus #defBtn,.app.focus #transBtn,.app.focus #wxPv,.app.focus #kcBtn,.app.focus #cfgBtn,.app.focus #chBtn,.app.focus #menuDD{display:none}
+.app.focus .topbar{position:absolute;top:0;right:0;left:auto;padding:0.6rem 0.85rem;background:transparent;border:0;z-index:30}
+.app.focus #wxEditor{padding:3.5rem max(1.5rem,calc((100% - 820px)/2)) 5rem}
